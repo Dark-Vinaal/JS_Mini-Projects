@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Armstrong Number Checker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eee;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Armstrong Number Checker</h1>
+
+    <input
+        id="number"
+        type="number"
+        placeholder="Example: 153 or 9474"
+    >
+
+    <button onclick="checkArmstrong()">
+        Check
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function checkArmstrong() {
+
+    const input = document.getElementById("number").value.trim();
+    const num = Number(input);
+
+    if (input === "" || isNaN(num) || !Number.isInteger(num) || num < 0) {
+        document.getElementById("result").innerText =
+            "Enter a non-negative whole number.";
+        return;
+    }
+
+    const digits = input.split("").map(Number);
+    const power = digits.length;
+
+    const sum = digits.reduce(
+        (total, digit) => total + Math.pow(digit, power),
+        0
+    );
+
+    const steps = digits.map(digit => `${digit}^${power}`).join(" + ");
+    const isArmstrong = sum === num;
+
+    document.getElementById("result").innerHTML =
+        `Number: <b>${num}</b><br>
+         Digits: <b>${power}</b><br>
+         Calculation: <b>${steps} = ${sum}</b><br>
+         Result: <b>${isArmstrong ? "It is an Armstrong Number" : "Not an Armstrong Number"}</b>`;
+}
+
+</script>
+
+</body>
+</html>

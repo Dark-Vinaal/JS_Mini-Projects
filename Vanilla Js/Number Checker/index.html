@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Checker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eee;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Number Checker</h1>
+
+    <input
+        id="number"
+        type="number"
+        placeholder="Example: 7 or -4"
+    >
+
+    <button onclick="checkNumber()">
+        Check
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function checkNumber() {
+
+    const input = document.getElementById("number").value;
+    const num = Number(input);
+
+    if (input === "" || isNaN(num)) {
+        document.getElementById("result").innerText =
+            "Enter a valid number.";
+        return;
+    }
+
+    const oddOrEven = Number.isInteger(num)
+        ? (num % 2 === 0 ? "Even" : "Odd")
+        : "Neither (Decimal)";
+
+    const sign = num > 0
+        ? "Positive"
+        : (num < 0 ? "Negative" : "Zero");
+
+    const type = Number.isInteger(num) ? "Integer (int)" : "Decimal (float)";
+
+    let primeStatus = "Not Prime";
+    if (Number.isInteger(num) && num > 1) {
+        let isPrime = true;
+        for (let i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i === 0) {
+                isPrime = false;
+                break;
+            }
+        }
+        primeStatus = isPrime ? "Prime" : "Composite (Not Prime)";
+    }
+
+    const divBy5 = Number.isInteger(num) && num % 5 === 0 ? "Yes" : "No";
+
+    document.getElementById("result").innerHTML =
+        `Number: <b>${num}</b><br>
+         Odd / Even: <b>${oddOrEven}</b><br>
+         Sign: <b>${sign}</b><br>
+         Type: <b>${type}</b><br>
+         Prime / Composite: <b>${primeStatus}</b><br>
+         Divisible by 5: <b>${divBy5}</b>`;
+}
+
+</script>
+
+</body>
+</html>
