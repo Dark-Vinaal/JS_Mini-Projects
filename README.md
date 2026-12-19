@@ -12,14 +12,11 @@ A collection of beginner-to-intermediate JavaScript projects and applications de
 
 ## Projects Included
 
-| Project                | Description                                      | Stack                |
-| ---------------------- | ------------------------------------------------ |----------------------|
-| Bio Data Web App       | A functional Bio Data Register Form              | `Express.js`         |
-| BMI Calculator         | A fully functional BMI Calculator  | `JavaScript`, `HTML`, `CSS` |
-| Age Finder             | A fully functional Age Finder      | `JavaScript`, `HTML`, `CSS` |
-| Average Calculator     | A fully functional Avg Calculator  | `JavaScript`, `HTML`, `CSS` |
-| ToDo List              | A fully functional ToDo List Keeper | `JavaScript`, `HTML`, `CSS` |
-| Unit Converter         | A fully functional Unit Converter  | `JavaScript`, `HTML`, `CSS` |
+| Project                | Stack                |
+| ---------------------- |----------------------|
+| Express                | `express.js`         |
+| React                  | `react.js`           |
+| Vanilla                | `JavaScript` `HTML5` `CSS3` |
 
 ---
 
